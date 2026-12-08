@@ -1,0 +1,21 @@
+name: Mini-SIEM Python CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run automated unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run CLI smoke test on sample logs
+        run: python -m mini_siem --auth-log sample_logs/auth.log --web-log sample_logs/access.log --out-dir reports
